@@ -25,6 +25,7 @@ All `chrome.storage.local` calls then become `browser.storage.local`. No polyfil
 - `name`: `"GitHub MD Rich Diff Commenter"` → `"Marginalia"`
 - `description`: → `"Add review comments to GitHub's rich markdown diffs."`
 - `action.default_title`: `"MD Rich Diff Commenter"` → `"Marginalia"`
+- Remove `activeTab` from `permissions` (unused — content script runs via `content_scripts` matching).
 - Add `browser_specific_settings` for Firefox AMO compatibility:
   ```json
   "browser_specific_settings": {
@@ -39,9 +40,11 @@ All `chrome.storage.local` calls then become `browser.storage.local`. No polyfil
 ### popup.html
 
 - `<h2>` text: `"MD Rich Diff Commenter"` → `"Marginalia"`
+- Token-creation link: update `description=MD+Rich+Diff+Commenter` query param → `description=Marginalia`
 
 ### content.js
 
+- Rename banner comment: `"GitHub MD Rich Diff Commenter"` → `"Marginalia"`.
 - Add `const browser = globalThis.browser || globalThis.chrome;` at the top of the IIFE (after `'use strict';`).
 - Replace `chrome.storage.local.get` call in `init()` with `browser.storage.local.get`.
 
@@ -50,9 +53,19 @@ All `chrome.storage.local` calls then become `browser.storage.local`. No polyfil
 - Add `const browser = globalThis.browser || globalThis.chrome;` at the top (before `DOMContentLoaded` listener).
 - Replace both `chrome.storage.local.get` and `chrome.storage.local.set` calls with `browser.storage.local.*`.
 
+### styles.css
+
+- Rename banner comment: `"GitHub MD Rich Diff Commenter"` → `"Marginalia"`.
+
+### README.md
+
+- Title: `"GitHub MD Rich Diff Commenter"` → `"Marginalia"`
+- Intro: update description and remove "Chrome" qualifier (it's now cross-browser).
+- Installation: add Firefox instructions alongside existing Chrome instructions.
+- Token-creation link: update `description=MD+Rich+Diff+Commenter` query param → `description=Marginalia`.
+
 ## Files Unchanged
 
-- `styles.css` — no browser-specific CSS.
 - `icons/` — same icons for both browsers.
 - Internal CSS class prefixes (`mdrc-*`) and console log tags (`[MDRC]`) — not user-facing, no rename needed.
 
@@ -62,6 +75,13 @@ All `chrome.storage.local` calls then become `browser.storage.local`. No polyfil
 - Zero build tools.
 - Single set of files ships to both Chrome Web Store and Firefox AMO.
 - Firefox 109+ required (Manifest V3 support).
+- Remove unused `activeTab` permission — the extension runs via `content_scripts` matching, not `activeTab`. Removing it simplifies Firefox AMO review.
+
+## Firefox Compatibility Notes
+
+**`host_permissions` behavior:** Firefox MV3 treats `host_permissions` as optional by default — users must grant them explicitly. The `https://api.github.com/*` permission is needed for `fetch()` calls from the content script. On Firefox, the inline comment feature will prompt the user to grant this permission on first use. If denied, the "Jump to Source" mode still works (no API calls needed).
+
+**Callback vs. Promise API:** Firefox's `browser.storage.local` natively returns Promises, but also accepts callback-style invocation for compatibility. The code uses callbacks in both `content.js` (wrapped in `new Promise`) and `popup.js` (direct callback). Both patterns work on Firefox — no changes needed, but future code should prefer the Promise-based API.
 
 ## Default Comment Mode
 
