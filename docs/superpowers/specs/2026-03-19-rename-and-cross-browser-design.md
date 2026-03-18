@@ -31,12 +31,11 @@ All `chrome.storage.local` calls then become `browser.storage.local`. No polyfil
   ```json
   "browser_specific_settings": {
     "gecko": {
-      "id": "marginalia@example.com",
       "strict_min_version": "109.0"
     }
   }
   ```
-  Chrome ignores this key, so one manifest works for both browsers. **Note:** the `gecko.id` must be replaced with a real addon ID before AMO submission — `@example.com` will be rejected.
+  Chrome ignores this key, so one manifest works for both browsers. The `gecko.id` is omitted — AMO will auto-assign a UUID on first submission.
 
 ### popup.html
 
