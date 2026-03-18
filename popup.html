@@ -14,11 +14,7 @@
       font-size: 14px;
       font-weight: 600;
       margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
     }
-    h2::before { content: "💬"; }
     label {
       display: block;
       font-size: 12px;
@@ -84,7 +80,7 @@
 
   <label>GitHub Personal Access Token</label>
   <input type="password" id="token" placeholder="ghp_xxxxxxxxxxxx" />
-  <p class="hint">Needs <code>repo</code> scope. <a href="https://github.com/settings/tokens/new?scopes=repo&description=Marginalia" target="_blank">Create one →</a></p>
+  <p class="hint">Needs <code>repo</code> scope. <a href="https://github.com/settings/tokens/new?scopes=repo&description=Marginalia" target="_blank">Create one</a></p>
 
   <label>Comment Mode</label>
   <div class="mode-section">
@@ -112,7 +108,7 @@
   </div>
 
   <button id="save">Save Settings</button>
-  <div class="status" id="status">✓ Settings saved! Reload the PR page.</div>
+  <div class="status" id="status">Settings saved! Reload the PR page.</div>
 
   <script src="popup.js"></script>
 </body>
