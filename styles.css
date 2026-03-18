@@ -1,0 +1,193 @@
+/* ============================================================
+   Marginalia — Injected Styles
+   ============================================================ */
+
+/* Wrapper for action buttons on each block */
+.mdrc-actions {
+  position: absolute;
+  left: -36px;
+  top: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  z-index: 100;
+}
+
+/* Show on hover of the parent block */
+.mdrc-block:hover .mdrc-actions,
+.mdrc-actions:hover {
+  opacity: 1;
+}
+
+/* Make rich diff blocks position-relative for absolute children */
+.mdrc-block {
+  position: relative;
+}
+
+/* Shared button base */
+.mdrc-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid #d0d7de;
+  background: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: all 0.15s ease;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+}
+.mdrc-btn:hover {
+  border-color: #0969da;
+  background: #ddf4ff;
+}
+.mdrc-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: #656d76;
+}
+.mdrc-btn:hover svg {
+  fill: #0969da;
+}
+
+/* Inline comment form */
+.mdrc-comment-form {
+  margin: 8px 0 12px 0;
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+  background: #f6f8fa;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  animation: mdrc-slide-in 0.15s ease-out;
+}
+
+@keyframes mdrc-slide-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.mdrc-comment-form textarea {
+  width: 100%;
+  min-height: 80px;
+  padding: 10px 12px;
+  border: none;
+  background: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  resize: vertical;
+  outline: none;
+}
+.mdrc-comment-form textarea:focus {
+  box-shadow: inset 0 0 0 1px #0969da;
+}
+.mdrc-comment-form textarea::placeholder {
+  color: #9ca3af;
+}
+
+.mdrc-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #f6f8fa;
+  border-top: 1px solid #d0d7de;
+}
+
+.mdrc-form-btn {
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 6px;
+  border: 1px solid #d0d7de;
+  background: #fff;
+  color: #1f2328;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.mdrc-form-btn:hover {
+  background: #f3f4f6;
+}
+.mdrc-form-btn.primary {
+  background: #1f883d;
+  color: #fff;
+  border-color: #1a7f37;
+}
+.mdrc-form-btn.primary:hover {
+  background: #1a7f37;
+}
+.mdrc-form-btn.primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Existing comments indicator */
+.mdrc-comment-count {
+  position: absolute;
+  right: -32px;
+  top: 2px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: #656d76;
+  background: #ddf4ff;
+  border: 1px solid #b6d9fc;
+  border-radius: 12px;
+  padding: 2px 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.mdrc-comment-count:hover {
+  background: #b6d9fc;
+}
+.mdrc-comment-count svg {
+  width: 12px;
+  height: 12px;
+  fill: #0969da;
+}
+
+/* Toast notification */
+.mdrc-toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #fff;
+  z-index: 10000;
+  animation: mdrc-toast-in 0.2s ease-out, mdrc-toast-out 0.2s ease-in 2.5s forwards;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+.mdrc-toast.success { background: #1f883d; }
+.mdrc-toast.error { background: #cf222e; }
+.mdrc-toast.info { background: #0969da; }
+
+@keyframes mdrc-toast-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes mdrc-toast-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* Loading spinner */
+.mdrc-spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: mdrc-spin 0.6s linear infinite;
+}
+@keyframes mdrc-spin {
+  to { transform: rotate(360deg); }
+}
