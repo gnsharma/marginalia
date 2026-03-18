@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 320px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      padding: 16px;
+      color: #1f2328;
+      background: #fff;
+    }
+    h2 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    h2::before { content: "💬"; }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #656d76;
+    }
+    input[type="password"], input[type="text"] {
+      width: 100%;
+      padding: 6px 8px;
+      font-size: 13px;
+      border: 1px solid #d0d7de;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      outline: none;
+    }
+    input:focus { border-color: #0969da; box-shadow: 0 0 0 3px rgba(9,105,218,0.15); }
+    .mode-section { margin-bottom: 12px; }
+    .mode-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 8px;
+      border: 1px solid #d0d7de;
+      border-radius: 6px;
+      margin-bottom: 6px;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .mode-option:hover { border-color: #0969da; }
+    .mode-option.selected { border-color: #0969da; background: #ddf4ff; }
+    .mode-option input[type="radio"] { margin-top: 2px; }
+    .mode-label { font-size: 13px; font-weight: 600; }
+    .mode-desc { font-size: 11px; color: #656d76; margin-top: 2px; }
+    button {
+      width: 100%;
+      padding: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #fff;
+      background: #1f883d;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover { background: #1a7f37; }
+    .status {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #1a7f37;
+      text-align: center;
+      display: none;
+    }
+    .hint {
+      font-size: 11px;
+      color: #656d76;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Marginalia</h2>
+
+  <label>GitHub Personal Access Token</label>
+  <input type="password" id="token" placeholder="ghp_xxxxxxxxxxxx" />
+  <p class="hint">Needs <code>repo</code> scope. <a href="https://github.com/settings/tokens/new?scopes=repo&description=Marginalia" target="_blank">Create one →</a></p>
+
+  <label>Comment Mode</label>
+  <div class="mode-section">
+    <div class="mode-option selected" data-mode="both">
+      <input type="radio" name="mode" value="both" checked />
+      <div>
+        <div class="mode-label">Both</div>
+        <div class="mode-desc">Show jump-to-source buttons + inline comment overlay</div>
+      </div>
+    </div>
+    <div class="mode-option" data-mode="jump">
+      <input type="radio" name="mode" value="jump" />
+      <div>
+        <div class="mode-label">Jump to Source Only</div>
+        <div class="mode-desc">Adds buttons to switch to source diff for native commenting</div>
+      </div>
+    </div>
+    <div class="mode-option" data-mode="inline">
+      <input type="radio" name="mode" value="inline" />
+      <div>
+        <div class="mode-label">Inline Comments Only</div>
+        <div class="mode-desc">Overlay comment UI directly on the rich diff view</div>
+      </div>
+    </div>
+  </div>
+
+  <button id="save">Save Settings</button>
+  <div class="status" id="status">✓ Settings saved! Reload the PR page.</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
