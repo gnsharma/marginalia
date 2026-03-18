@@ -30,6 +30,7 @@
   },
   "browser_specific_settings": {
     "gecko": {
+      "id": "marginalia@govind",
       "strict_min_version": "109.0"
     }
   }

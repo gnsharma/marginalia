@@ -108,6 +108,7 @@
   color: #1f2328;
   cursor: pointer;
   transition: all 0.15s;
+  text-decoration: none;
 }
 .mdrc-form-btn:hover {
   background: #f3f4f6;
