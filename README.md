@@ -28,14 +28,14 @@ Both approaches can be used together (default) or individually — configurable 
 1. Go to `about:debugging#/runtime/this-firefox`
 2. Click **Load Temporary Add-on**
 3. Select `manifest.json` from the project folder
-4. Go to `about:addons` → Marginalia → **Permissions**
+4. Go to `about:addons` -> Marginalia -> **Permissions**
 5. Enable **Access data for api.github.com** — required for inline commenting (Chrome grants this automatically; Firefox requires manual opt-in)
 
 ## Setup
 
 1. Click the extension icon in the toolbar
 2. Paste a **GitHub Personal Access Token** with `repo` scope
-   - [Create one here →](https://github.com/settings/tokens/new?scopes=repo&description=Marginalia)
+   - [Create one here ->](https://github.com/settings/tokens/new?scopes=repo&description=Marginalia)
 3. Choose your preferred comment mode
 4. Click **Save Settings**
 5. Reload the PR files page
