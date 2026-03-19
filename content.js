@@ -175,8 +175,8 @@
     form.innerHTML = `
       <textarea placeholder="${lineInfo}. Write your comment (Markdown supported)..." autofocus></textarea>
       <div class="mdrc-form-actions">
-        <button class="mdrc-form-btn cancel">Cancel</button>
-        <button class="mdrc-form-btn primary submit" disabled>Comment</button>
+        <button class="mdrc-form-btn cancel" style="text-decoration:none!important">Cancel</button>
+        <button class="mdrc-form-btn primary submit" style="text-decoration:none!important" disabled>Comment</button>
       </div>`;
 
     const textarea = form.querySelector('textarea');
